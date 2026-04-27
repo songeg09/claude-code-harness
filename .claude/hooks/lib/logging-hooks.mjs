@@ -14,7 +14,7 @@ export async function handleSessionStart(input) {
     return;
   }
 
-  await appendJsonLine(path.join(getLogDir('copilot'), 'session.log'), {
+  await appendJsonLine(path.join(getLogDir('claude'), 'session.log'), {
     timestamp: nowIso(),
     event: 'sessionStart',
     cwd: workspaceRoot,
@@ -27,7 +27,7 @@ export async function handleSessionEnd(input) {
     return;
   }
 
-  await appendJsonLine(path.join(getLogDir('copilot'), 'session.log'), {
+  await appendJsonLine(path.join(getLogDir('claude'), 'session.log'), {
     timestamp: nowIso(),
     event: 'sessionEnd',
     reason: readString(input.reason, 'unknown'),
@@ -39,7 +39,7 @@ export async function handlePromptLog(input) {
     return;
   }
 
-  await appendJsonLine(path.join(getLogDir('copilot'), 'prompts.log'), {
+  await appendJsonLine(path.join(getLogDir('claude'), 'prompts.log'), {
     timestamp: nowIso(),
     event: 'userPromptSubmitted',
     cwd: readString(input.cwd, workspaceRoot),

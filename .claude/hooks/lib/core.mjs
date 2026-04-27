@@ -23,10 +23,10 @@ export function tryParseJson(value) {
 }
 
 export function getLogDir(name) {
-  return path.resolve(workspaceRoot, `.github/logs/${name}`);
+  return path.resolve(workspaceRoot, `.claude/logs/${name}`);
 }
 
-export function getResolvedLogDir(envVarName, fallbackName = 'copilot') {
+export function getResolvedLogDir(envVarName, fallbackName = 'claude') {
   const override = readString(process.env[envVarName], '');
   return override ? path.resolve(workspaceRoot, override) : getLogDir(fallbackName);
 }
@@ -78,7 +78,7 @@ export function nowIso() {
 
 export async function logHookError(error) {
   const message = error instanceof Error ? error.message : String(error);
-  await appendJsonLine(path.join(getLogDir('copilot'), 'hook-errors.log'), {
+  await appendJsonLine(path.join(getLogDir('claude'), 'hook-errors.log'), {
     timestamp: nowIso(),
     event: 'hook_error',
     message,
